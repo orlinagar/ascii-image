@@ -1,0 +1,55 @@
+# ASCII Art Image Processor (Java)
+
+This project converts an input image into ASCII art by analyzing image brightness and mapping each image block to a visually similar ASCII character.  
+The program runs as an interactive command-line shell that allows the user to control resolution, character sets, rounding behavior, and output format.
+
+The focus of the project is clean separation between image processing, brightness-to-character matching, and user interaction.
+
+Java version required: Java 17 (JDK).
+
+To compile the project, open a terminal in the project root directory and run:
+
+javac --release 17 -d out (Get-ChildItem -Recurse -Filter *.java | ForEach-Object { $_.FullName })
+
+This command compiles all Java source files under `src/` and outputs the compiled classes into the `out/` directory.
+
+To run the program, use the main class `ascii_art.Shell` and provide a path to an image file:
+
+java -cp out ascii_art.Shell "path\to\image.jpg"
+
+Example:
+java -cp out ascii_art.Shell "examples\board.jpeg"
+
+After launching, the program enters an interactive shell. The following commands are available:
+
+chars  
+Prints the current character set used for rendering.
+
+add <c | # | all | space>  
+Adds characters to the character set.  
+Examples: add a-z, add #, add space
+
+remove <c | # | all | space>  
+Removes characters from the character set.
+
+res [up | down]  
+Increases or decreases the resolution (number of characters per row).
+
+round <abs | up | down>  
+Sets the rounding strategy used when matching image brightness to characters.
+
+output <console | html>  
+Sets the output destination.  
+When set to html, the result is written to out.html.
+
+asciiArt  
+Generates and outputs the ASCII art using the current configuration.
+
+exit  
+Exits the program.
+
+The project structure follows a clear separation of concerns:
+- Image loading and preprocessing are handled independently of ASCII conversion.
+- Character brightness is precomputed and matched efficiently using sorted data structures.
+- Output handling is abstracted to allow multiple output formats.
+
